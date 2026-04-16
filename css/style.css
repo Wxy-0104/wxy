@@ -1,0 +1,360 @@
+/* ================================颜色变量================================ */
+：root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --accent-blue: #4A9FFF;
+    --accent-green: #4ECDC4;
+    --gray-light: #f8f9fa;
+    --gray-medium: #666666;
+    --border-color: #e0e0e0;
+}
+
+/* ================================基础样式================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s ease;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ================================导航栏================================ */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    --text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-blue);
+}
+
+.theme-btn {
+    background-color: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.theme-btn:hover {
+    background-color: var(--gray-light);
+}
+
+/* ================================Hero 区域================================ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f8fbff 0%, #f0f7ff 100%);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.hero-content h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1.2rem;
+    color: #1a2a44;
+    position: relative;
+    display: inline-block;
+}
+
+.hero-content h2::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 4px;
+    background-color: var(--accent-blue);
+    margin: 14px auto 0;
+    border-radius: 4px;
+}
+
+.subtitle {
+    font-size: 1.45rem;
+    color: var(--accent-blue);
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+}
+
+.description {
+    font-size: 1.15rem;
+    color: #555;
+    margin-bottom: 2.8rem;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ====================== 按钮样式 ====================== */
+.btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    min-width: 160px;
+}
+
+/* 两个按钮都使用实心蓝色风格（推荐统一方案） */
+.primary {
+    background-color: #3a8be6;
+    color: white;
+}
+
+.primary:hover {
+    background-color: #2a7ad1;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background-color: #3a8be6;
+    color: white;
+}
+
+.secondary:hover {
+    background-color: #2a7ad1;
+    transform: translateY(-2px);
+}
+
+/* ================================About 区域================================ */
+.section {
+    padding: 120px 0;
+    background-color: #f8fbff;
+    /* 浅蓝色背景，与 Hero 呼应但更柔和 */
+    border-top: 1px solid #e8f0ff;
+    border-bottom: 1px solid #e8f0ff;
+}
+
+.section-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 2.4rem;
+    margin-bottom: 2.5rem;
+    color: #1a2a44;
+    position: relative;
+}
+
+.section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-blue);
+    margin: 12px auto 0;
+    border-radius: 3px;
+}
+
+.section p {
+    font-size: 1.1rem;
+    color: #444;
+    line-height: 1.85;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+/* ================================响应式================================ */
+@media (max-width:768px) {
+    .nav-links {
+        gap: 1.2rem;
+        font-size: 0.95rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2.4rem;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 80%;
+        max-width: 280px;
+    }
+}
+
+/* ====================== 暗黑模式（优化后） ====================== */
+.dark {
+    --bg-color: #0f172a;
+    --text-color: #e2e8f0;
+    --gray-light: #1e2937;
+    --gray-medium: #94a3b8;
+    --border-color: #334155;
+    --accent-blue: #60a5fa;
+    --accent-green: #4ECDC4;
+}
+
+/* 整体背景和文字 */
+.dark body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* 导航栏 */
+.dark .navbar {
+    background-color: rgba(15, 23, 42, 0.98);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Hero 区域 */
+.dark .hero {
+    background: linear-gradient(135deg, #1e2937 0%, #0f172a 100%);
+}
+
+/* About 区域 */
+.dark .section {
+    background-color: #1e2937;
+    border-top: 1px solid #334155;
+    border-bottom: 1px solid #334155;
+}
+
+/* 标题颜色优化（暗黑模式下更亮） */
+.dark .hero-content h2,
+.dark .section h2 {
+    color: #f1f5f9;
+}
+
+/* 副标题颜色优化 */
+.dark .subtitle {
+    color: #93c5fd;
+}
+
+/* 描述文字颜色优化 */
+.dark .description,
+.dark .section p {
+    color: #cbd5e1;
+}
+
+.btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    min-width: 160px;
+}
+
+/* 两个按钮都使用相同风格（实心蓝色） */
+.primary,
+.secondary {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.primary:hover,
+.secondary:hover {
+    background-color: #3a8be6;
+    transform: translateY(-2px);
+}
+
+/* ======================skill区域====================== */
+.skill-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.skill-tag {
+    background-color: #f1f5f9;
+    color: #1e40af;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.skill-tag:hover {
+    background-color: var(--accent-blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.dark .skill-tag {
+    background-color: #1e2937;
+    color: #93c5fd;
+}
+
+.dark .skill-tag:hover {
+    background-color: var(--accent-blue);
+    color: white;
+}
